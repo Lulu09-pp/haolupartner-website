@@ -1,0 +1,276 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+---
+
+<Layout title="关于我 | 好路伴">
+  <SiteHeader />
+  <main class="page-shell about-page">
+    <section class="about-hero-card">
+      <div class="about-hero-copy">
+        <p class="eyebrow">关于我</p>
+        <h1>我相信，成长从来不是一个人走的路。</h1>
+        <div class="about-hero-text">
+          <p>我曾是一个来自小城市的留守孩子。</p>
+          <p>一路走来，从会计专业跨到工商管理，从人力资源转向运营，再进入产品领域，经历过功能产品、增长产品、商业化产品等不同方向；也曾在字节跳动、百度、滴滴、汉王科技等公司工作，参与过不同业务阶段的产品实践。</p>
+          <p>这些经历让我不断思考：<strong>技术如何改变产品，商业如何驱动增长，而认知又如何影响一个人的成长。</strong></p>
+          <p>也正因为如此，我把自己的分享聚焦在三个方向：</p>
+          <p><strong>【AI · 产品 · 技术】</strong><br>关注 AI 时代的产品方法论与技术趋势，拆解复杂技术背后的逻辑，帮助你理解变化、把握机会。</p>
+          <p><strong>【商业 · 市场 · 分析】</strong><br>拆解商业模式、市场趋势与增长逻辑，把复杂的信息整理成清晰的判断，让决策更有依据。</p>
+          <p><strong>【职场 · 认知 · 成长】</strong><br>分享职业发展、认知升级与个人成长中的真实思考，陪你在变化中找到自己的节奏，走得更稳、更远。</p>
+          <p>一路走来，我也更清楚那些<strong>“没人告诉你”</strong>的问题。</p>
+          <p>高考该怎么选专业？文科还是理科？普通家庭、留守经历会带来哪些看不见的影响？职业方向应该如何选择？面对一次次转型和选择，又该如何判断下一步？</p>
+          <p>这些问题，我没有捷径，也没有现成答案，而是在一次次摸索、试错和成长中，慢慢找到了属于自己的方向。</p>
+          <p>所以，我想做 <strong>「好路伴」</strong>。不是告诉你唯一正确的答案，而是把复杂的问题讲清楚，把走过的经验整理出来，在你迷茫的时候，陪你一起分析、一起思考、一起找到属于自己的答案。</p>
+          <p><strong>把复杂的世界，整理成更清晰的陪伴。</strong></p>
+        </div>
+        <div class="about-tag-list">
+          <span>AI</span>
+          <span>产品</span>
+          <span>商业</span>
+          <span>技术</span>
+          <span>增长</span>
+          <span>认知</span>
+          <span>字节跳动</span>
+          <span>百度</span>
+          <span>滴滴</span>
+          <span>汉王科技</span>
+        </div>
+      </div>
+      <div class="about-hero-photo-wrap">
+        <img src="/my1.jpg" alt="关于我 个人照片" class="about-hero-photo" />
+      </div>
+    </section>
+
+    <section class="about-story-card">
+      <p class="eyebrow">关于好路伴</p>
+      <p>好路伴，源于一个简单的想法：</p>
+      <p><strong>把复杂的世界，整理成更清晰的陪伴。</strong></p>
+      <p>这里分享 AI、产品、商业与成长的思考，关注变化背后的逻辑，也关注每个人成长中的困惑与选择。</p>
+      <p>希望这里不仅能带来知识，更能带来理解、启发与长期的陪伴。</p>
+    </section>
+
+    <section class="about-cta-card">
+      <div class="about-cta-copy">
+        <p class="eyebrow">想聊聊？</p>
+        <h2>如果我的分享恰好对你有所启发，欢迎继续认识彼此。</h2>
+        <p>无论你想聊 AI 与产品、商业与增长、职业发展、内容创作，还是一次简单的交流，我都很乐意与你对话。</p>
+      </div>
+      <div class="about-cta-action">
+        <a href="/contact" class="primary-btn large-btn">想聊聊？联系我</a>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style is:global>
+  .about-page {
+    padding-top: 3rem;
+  }
+
+  .about-hero-card {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1.75rem;
+    padding: 2rem;
+    background: rgba(255, 248, 240, 0.95);
+    border: 1.8px solid rgba(214, 132, 78, 0.26);
+    border-radius: 30px;
+    box-shadow: 0 22px 50px rgba(132, 76, 24, 0.08);
+    margin-bottom: 1.4rem;
+  }
+
+  .about-hero-photo-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100%;
+  }
+
+  .about-hero-photo {
+    width: min(100%, 460px);
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 28px;
+    box-shadow: 0 24px 56px rgba(132, 76, 24, 0.16);
+    border: 4px solid rgba(255, 248, 240, 0.94);
+  }
+
+  .about-hero-copy h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2.4rem, 4vw, 3.4rem);
+    line-height: 1.05;
+  }
+
+  .about-hero-text {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-hero-text p {
+    margin: 0;
+    color: #6d3f28;
+    line-height: 1.9;
+    letter-spacing: 0.01em;
+  }
+
+  .about-tag-list {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    align-items: center;
+    overflow-x: auto;
+    padding-bottom: 0.35rem;
+    margin-top: 1rem;
+  }
+
+  .about-tag-list span {
+    display: inline-flex;
+    padding: 0.55rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(214, 132, 78, 0.08);
+    border: 1px solid rgba(214, 132, 78, 0.12);
+    color: #7a4c33;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .about-hero-photo-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .about-hero-photo {
+    width: min(100%, 360px);
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 28px;
+    box-shadow: 0 24px 56px rgba(132, 76, 24, 0.16);
+    border: 4px solid rgba(255, 248, 240, 0.94);
+  }
+
+  .about-story-card,
+  .about-cta-card {
+    padding: 1.8rem 2rem;
+    background: rgba(255, 250, 243, 0.96);
+    border: 1.8px solid rgba(214, 132, 78, 0.24);
+    border-radius: 28px;
+    box-shadow: 0 18px 42px rgba(132, 76, 24, 0.08);
+    margin-bottom: 1.2rem;
+  }
+
+  .about-story-card .eyebrow,
+  .about-cta-card .eyebrow {
+    margin-bottom: 0.85rem;
+  }
+
+  .about-story-card p {
+    margin: 0;
+    color: #6f4630;
+    line-height: 1.9;
+  }
+
+  .about-cta-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 2rem;
+    background: rgba(255, 247, 238, 0.95);
+    border: 1.8px solid rgba(214, 132, 78, 0.2);
+    border-radius: 32px;
+  }
+
+  .about-cta-copy {
+    max-width: min(720px, 100%);
+  }
+
+  .about-cta-copy .eyebrow {
+    margin-bottom: 0.8rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.16em;
+    color: #a16d49;
+  }
+
+  .about-cta-copy h2 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.55rem, 2vw, 1.9rem);
+    line-height: 1.45;
+    color: #4b2f1f;
+    font-weight: 700;
+  }
+
+  .about-cta-copy p {
+    margin: 0;
+    color: #6f4630;
+    line-height: 1.9;
+    max-width: 72ch;
+  }
+
+  .about-cta-action {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .about-cta-card .primary-btn {
+    min-width: 220px;
+    padding: 1rem 1.7rem;
+    text-align: center;
+    border-radius: 999px;
+    box-shadow: 0 20px 40px rgba(214, 132, 78, 0.18);
+    background: linear-gradient(135deg, #e36f2b 0%, #d08749 100%);
+    color: #fff;
+    letter-spacing: 0.03em;
+    transform: translateY(0);
+    animation: pulse-button 6s ease-in-out infinite;
+  }
+
+  .about-cta-card .primary-btn:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 24px 48px rgba(214, 132, 78, 0.26);
+    background: linear-gradient(135deg, #ff8b45 0%, #d7732f 100%);
+  }
+
+  @keyframes pulse-button {
+    0%, 100% {
+      transform: translateY(0) scale(1);
+      box-shadow: 0 20px 40px rgba(214, 132, 78, 0.18);
+    }
+    50% {
+      transform: translateY(-1px) scale(1.01);
+      box-shadow: 0 24px 50px rgba(214, 132, 78, 0.22);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .about-cta-card {
+      grid-template-columns: 1fr;
+      padding: 1.75rem 1.5rem;
+    }
+
+    .about-cta-action {
+      justify-content: flex-start;
+    }
+
+    .about-cta-card .primary-btn {
+      width: 100%;
+      min-width: auto;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .about-hero-card {
+      grid-template-columns: 1fr;
+    }
+
+    .about-hero-photo {
+      width: min(420px, 100%);
+      max-width: 100%;
+    }
+  }
+</style>

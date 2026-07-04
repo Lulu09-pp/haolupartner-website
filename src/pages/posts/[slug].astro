@@ -1,0 +1,24 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { posts } from '../../data/posts';
+
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+---
+
+<Layout title={`${post.title} | 好路伴`}>
+  <SiteHeader />
+  <main class="page-shell article-page">
+    <a href="/works" class="back-link">← 返回作品列表</a>
+    <article class="hero-card article-card">
+      <p class="eyebrow">{post.category}</p>
+      <h1>{post.title}</h1>
+      <p class="meta">{post.publishedAt} · {post.readTime}</p>
+      {post.content.map((paragraph) => <p>{paragraph}</p>)}
+    </article>
+  </main>
+</Layout>

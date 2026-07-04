@@ -1,0 +1,43 @@
+---
+const navItems = [
+  { href: '/', label: '首页' },
+  { href: '/about', label: '关于我' },
+  { href: '/works', label: '内容作品' },
+  { href: '/contact', label: '联系方式' },
+];
+---
+
+<header class="site-header">
+  <a class="brand" href="/">
+    <span class="brand-mark">HLB</span>
+    <span class="brand-text">
+      <strong>好路伴</strong>
+      <small>同行者</small>
+    </span>
+  </a>
+  <div class="header-actions">
+    <nav class="nav-links" aria-label="主导航">
+      {navItems.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('theme-toggle');
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem('theme');
+
+  if (savedTheme) {
+    root.setAttribute('data-theme', savedTheme);
+    if (toggle) toggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+  }
+
+  toggle?.addEventListener('click', () => {
+    const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', nextTheme);
+    localStorage.setItem('theme', nextTheme);
+    if (toggle) toggle.textContent = nextTheme === 'dark' ? '☀️' : '🌙';
+  });
+</script>

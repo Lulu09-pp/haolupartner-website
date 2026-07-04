@@ -1,0 +1,274 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+
+const categories = ['全部', 'AI&产品&技术', '商业&市场&分析', '职场&认知&成长'];
+const formatTheme = (category) => category === '全部' ? category : `【${category.replaceAll('&', '·')}】`;
+const articles = [
+  {
+    category: 'AI&产品&技术',
+    title: '炫酷与前沿，是不是伪命题？产品真正该解决什么？',
+    description: '重新审视产品设计的本质，别被表面的酷炫迷惑',
+    link: 'https://mp.weixin.qq.com/s/jTScRuYbcFZaphglZ33E1g',
+  },
+  {
+    category: 'AI&产品&技术',
+    title: '数据产品经理：在混乱中建立秩序',
+    description: '从0到1梳理数据产品的方法论与实战经验',
+    link: 'https://mp.weixin.qq.com/s/dPn_93tSHTMIEY_MkeUGdg',
+  },
+  {
+    category: 'AI&产品&技术',
+    title: '别怕AI，比AI更稀缺的，是你身上的这六种能力',
+    description: 'AI时代真正不可替代的能力清单',
+    link: 'https://mp.weixin.qq.com/s/MzxgX-5K3koGJq7QbtHoEg',
+  },
+  {
+    category: '商业&市场&分析',
+    title: '借势：把对手变成你的流量广告牌——从竞争到助推的流量杠杆',
+    description: '拆解一种反直觉但高效的增长策略',
+    link: 'https://mp.weixin.qq.com/s/t5vgPHcEA7QxDVhqOGNgMQ',
+  },
+  {
+    category: '商业&市场&分析',
+    title: '泡泡玛特为什么火？真相可能与你想的完全不同',
+    description: '从商业逻辑看懂一个现象级品牌的崛起',
+    link: 'https://mp.weixin.qq.com/s/EO01DMjb1fEGuBD-4uOhOg',
+  },
+  {
+    category: '商业&市场&分析',
+    title: '大同，一座"双面古都"？它的AB面',
+    description: '一座城市的商业与文化双重叙事',
+    link: 'https://mp.weixin.qq.com/s/4zI1ptmnyKmv4M5mfjZ1qA',
+  },
+  {
+    category: '职场&认知&成长',
+    title: '沟通力、做事力、思考力：普通人最缺的三件武器',
+    description: '职场进阶最核心的三种底层能力',
+    link: 'https://mp.weixin.qq.com/s/5bDRsyMvRMOJ0iN9CyDmGQ',
+  },
+  {
+    category: '职场&认知&成长',
+    title: '北京中轴线旁，藏着一部活着的民族记忆',
+    description: '一次行走中的历史与认知重塑',
+    link: 'https://mp.weixin.qq.com/s/acfh5sh48vjmKQI90bJVFw',
+  },
+  {
+    category: '职场&认知&成长',
+    title: '首钢园游记：昔日"十里钢城"藏着的三个秘密',
+    description: '从一座工业园区的转型看时代变迁',
+    link: 'https://mp.weixin.qq.com/s/A5sgWVT5WG1Jph8C6fexVw',
+  },
+];
+---
+
+<Layout title="内容作品 | 好路伴">
+  <SiteHeader />
+  <main class="page-shell works-page">
+    <section class="hero-card works-hero-card">
+      <div class="hero-copy">
+        <p class="eyebrow">内容作品</p>
+        <h1>精选内容，陪你看见变化背后的逻辑。</h1>
+        <p class="hero-lead">聚焦 AI、产品、商业、市场与个人成长，持续分享有深度的思考、真实的实践与清晰的洞察。</p>
+        <p class="hero-description">帮助你建立认知、理解变化，在复杂的世界中找到属于自己的方向。</p>
+      </div>
+    </section>
+
+    <section class="works-filter">
+      {categories.map((category, index) => (
+        <button class={index === 0 ? 'filter-btn active' : 'filter-btn'} data-category={category} type="button">
+          {formatTheme(category)}
+        </button>
+      ))}
+    </section>
+
+    <section class="works-grid">
+      {articles.map((article) => (
+        <a class="works-card" href={article.link} target="_blank" rel="noreferrer" data-category={article.category}>
+          <div class="works-card-tag">{formatTheme(article.category)}</div>
+          <h2>{article.title}</h2>
+          <p>{article.description}</p>
+        </a>
+      ))}
+    </section>
+  </main>
+</Layout>
+
+<script type="module">
+  const buttons = document.querySelectorAll('.works-filter .filter-btn');
+  const cards = document.querySelectorAll('.works-card');
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      buttons.forEach((btn) => btn.classList.remove('active'));
+      button.classList.add('active');
+      const category = button.dataset.category;
+
+      cards.forEach((card) => {
+        const cardCategory = card.dataset.category;
+        card.style.display = category === '全部' || cardCategory === category ? 'grid' : 'none';
+      });
+    });
+  });
+</script>
+
+<style is:global>
+  .works-page {
+    padding-top: 3rem;
+  }
+
+  .works-hero-card {
+    padding: 2.2rem 2rem 2.4rem;
+    background: linear-gradient(135deg, rgba(255, 244, 235, 0.95), rgba(245, 237, 222, 0.95));
+    border: 1.8px solid rgba(220, 170, 122, 0.26);
+    border-radius: 32px;
+    box-shadow: 0 24px 60px rgba(143, 98, 56, 0.08);
+    margin-bottom: 1.8rem;
+  }
+
+  .works-hero-card .eyebrow {
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-copy {
+    display: grid;
+    gap: 0.9rem;
+    max-width: 720px;
+  }
+
+  .works-hero-card h1 {
+    margin: 0;
+    font-size: clamp(2.4rem, 4vw, 3.4rem);
+    line-height: 1.08;
+    max-width: 100%;
+  }
+
+  .hero-lead,
+  .hero-description {
+    margin: 0;
+    color: #745139;
+    line-height: 1.9;
+    letter-spacing: 0.01em;
+  }
+
+  .hero-lead {
+    font-size: 1rem;
+    max-width: 56ch;
+    font-weight: 600;
+  }
+
+  .hero-description {
+    max-width: 64ch;
+  }
+
+  .works-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin: 0 0 1.8rem;
+    align-items: stretch;
+  }
+
+  .works-filter .filter-btn {
+    flex: 1 1 auto;
+    min-width: 10rem;
+  }
+
+  .filter-btn {
+    padding: 0.9rem 1.3rem;
+    border-radius: 999px;
+    border: 1px solid rgba(214, 132, 78, 0.18);
+    background: rgba(255, 255, 255, 0.85);
+    color: #7a4c33;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+  }
+
+  .filter-btn.active {
+    background: linear-gradient(135deg, #e7c2a5 0%, #d8a875 100%);
+    color: #4a2f1d;
+    box-shadow: 0 10px 22px rgba(214, 132, 78, 0.18);
+  }
+
+  .filter-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .works-card {
+    display: grid;
+    gap: 1rem;
+    padding: 1.8rem;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(214, 132, 78, 0.12);
+    box-shadow: 0 18px 36px rgba(156, 101, 57, 0.08);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    align-items: start;
+    min-height: 240px;
+  }
+
+  .works-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 26px 48px rgba(156, 101, 57, 0.16);
+    border-color: rgba(214, 132, 78, 0.2);
+  }
+
+  .works-card-tag {
+    display: inline-flex;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(229, 167, 110, 0.16);
+    color: #7a4c33;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .works-card h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.35;
+    color: #3f2718;
+    min-height: 3.8rem;
+  }
+
+  .works-card p {
+    margin: 0;
+    color: #6d4933;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 980px) {
+    .works-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 700px) {
+    .works-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .works-filter {
+      gap: 0.65rem;
+    }
+
+    .works-hero-card {
+      padding: 1.8rem 1.2rem 2rem;
+    }
+
+    .works-card {
+      padding: 1.5rem;
+    }
+  }
+</style>
